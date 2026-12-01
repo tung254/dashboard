@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đối chiếu Chương trình & SGK Toán 3</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090d16'
+                        },
+                        teal: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0d9488;
+            color: #0f172a;
+            font-weight: 600;
+            background-color: #f0fdfa;
+        }
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #64748b;
+        }
+        .tab-inactive:hover {
+            color: #0f172a;
+            background-color: #f1f5f9;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Tooltip */
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        /* Keep KPI cards visually balanced across desktop widths. */
+        .kpi-card {
+            min-height: 148px;
+        }
+        .kpi-card .kpi-heading {
+            min-height: 30px;
+            line-height: 1.25;
+        }
+        .kpi-card .kpi-value {
+            margin-top: 0.65rem;
+            white-space: nowrap;
+        }
+        @media (min-width: 1024px) {
+            .kpi-card .kpi-heading > span:first-child {
+                font-size: 0.68rem;
+                letter-spacing: 0.075em;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Top Header -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-3">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-teal-500/20 border border-teal-400/30 p-2.5 rounded-xl text-teal-400">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-teal-600 text-white">ĐỀ 06 • Đối chiếu chương trình và sách giáo khoa</span>
+                            <span class="text-xs text-slate-400 hidden sm:inline">• Thông tư 32/2018/TT-BGDĐT</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
+                            Đối chiếu Chương trình GDPT 2018 &amp; Sách giáo khoa Toán Lớp 3
+                        </h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-2 text-xs text-slate-300 bg-slate-800/80 px-3 py-2 rounded-lg border border-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Dữ liệu chuẩn hóa: <strong>26 YCCĐ</strong> • <strong>KNTT</strong> vs <strong>Cánh Diều</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white border-b border-slate-200 text-sm overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 min-w-max">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-active flex items-center space-x-2 px-4 py-3.5 transition-all cursor-pointer">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 text-teal-600"></i>
+                    <span>1. Dashboard Tổng quan &amp; Trực quan</span>
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-inactive flex items-center space-x-2 px-4 py-3.5 transition-all cursor-pointer">
+                    <i data-lucide="table-2" class="w-4 h-4"></i>
+                    <span>2. Ma trận Đối chiếu Chi tiết (26 YCCĐ)</span>
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-inactive flex items-center space-x-2 px-4 py-3.5 transition-all cursor-pointer">
+                    <i data-lucide="bot" class="w-4 h-4"></i>
+                    <span>3. Nhật ký Minh bạch AI &amp; Kiểm chứng</span>
+                </button>
+                <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-inactive flex items-center space-x-2 px-4 py-3.5 transition-all cursor-pointer">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>4. Đề xuất Dạy học Bổ sung &amp; Nguồn</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: DASHBOARD TỔNG QUAN & TRỰC QUAN HÓA                            -->
+        <!-- ===================================================================== -->
+        <section id="tab1" class="space-y-6">
+            
+            <!-- Interactive Slicers Bar -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center space-x-2 text-slate-700 font-semibold text-sm">
+                        <i data-lucide="filter" class="w-4 h-4 text-teal-600"></i>
+                        <span>BỘ LỌC TƯƠNG TÁC (SLICERS):</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-grow max-w-4xl">
+                        <!-- Slicer 1: Bộ SGK -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Bộ Sách giáo khoa</label>
+                            <select id="filter-book" onchange="applyDashboardFilters()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                                <option value="ALL">Tất cả (So sánh 2 bộ)</option>
+                                <option value="KNTT">Kết nối tri thức với cuộc sống</option>
+                                <option value="CD">Cánh Diều</option>
+                            </select>
+                        </div>
+
+                        <!-- Slicer 2: Mạch nội dung -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Mạch nội dung CT 2018</label>
+                            <select id="filter-strand" onchange="applyDashboardFilters()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                                <option value="ALL">Tất cả (3 mạch kiến thức)</option>
+                                <option value="Số và phép tính">Số và phép tính</option>
+                                <option value="Hình học và Đo lường">Hình học và Đo lường</option>
+                                <option value="Một số yếu tố Thống kê và Xác suất">Thống kê và Xác suất</option>
+                            </select>
+                        </div>
+
+                        <!-- Slicer 3: Mức độ đáp ứng -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Mức độ thể hiện</label>
+                            <select id="filter-level" onchange="applyDashboardFilters()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                                <option value="ALL">Tất cả mức độ</option>
+                                <option value="Đầy đủ">Đầy đủ (Mức 2)</option>
+                                <option value="Một phần">Một phần (Mức 1)</option>
+                                <option value="Chưa tìm thấy">Chưa tìm thấy (Mức 0)</option>
+                            </select>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <div class="flex items-end">
+                            <button onclick="resetDashboardFilters()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm rounded-xl px-4 py-2 flex items-center justify-center space-x-1.5 transition cursor-pointer border border-slate-200">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                <span>Đặt lại bộ lọc</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- KPI 1: RECORDS -->
+                <div class="kpi-card bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 relative overflow-visible">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="kpi-heading flex items-center space-x-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">RECORDS • LƯỢT ĐỐI CHIẾU</span>
+                                <div class="tooltip-container relative inline-block">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 cursor-help"></i>
+                                    <div class="tooltip-text invisible opacity-0 transition-opacity duration-200 w-60 bg-slate-900 text-white text-xs rounded-lg p-2.5 absolute z-20 bottom-full left-1/2 -translate-x-1/2 mb-2 shadow-lg">
+                                        Tổng số lượt bản ghi đối chiếu YCCĐ–SGK thỏa mãn điều kiện lọc hiện tại (26 YCCĐ × 2 bộ sách = 52 lượt khi xem tất cả).
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kpi-value flex items-baseline space-x-2">
+                                <span id="kpi-records" class="text-3xl font-extrabold text-indigo-600">52</span>
+                                <span id="kpi-records-sub" class="text-xs font-medium text-slate-500">bản ghi (26 YCCĐ)</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 2: COVERAGE % -->
+                <div class="kpi-card bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 relative overflow-visible">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="kpi-heading flex items-center space-x-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">COVERAGE • BAO PHỦ ĐẦY ĐỦ</span>
+                                <div class="tooltip-container relative inline-block">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 cursor-help"></i>
+                                    <div class="tooltip-text invisible opacity-0 transition-opacity duration-200 w-60 bg-slate-900 text-white text-xs rounded-lg p-2.5 absolute z-20 bottom-full left-1/2 -translate-x-1/2 mb-2 shadow-lg">
+                                        Tỷ lệ phần trăm (%) số lượt đạt mức "Đầy đủ" trên tổng số bản ghi đang được lọc.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kpi-value flex items-baseline space-x-2">
+                                <span id="kpi-coverage" class="text-3xl font-extrabold text-teal-600">86.5%</span>
+                                <span id="kpi-coverage-count" class="text-xs font-medium text-slate-500">(45/52 lượt)</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-teal-50 text-teal-600 rounded-xl">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 3: CATEGORIES -->
+                <div class="kpi-card bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 relative overflow-visible">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="kpi-heading flex items-center space-x-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">CATEGORIES • MẠCH NỘI DUNG</span>
+                                <div class="tooltip-container relative inline-block">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 cursor-help"></i>
+                                    <div class="tooltip-text invisible opacity-0 transition-opacity duration-200 w-60 bg-slate-900 text-white text-xs rounded-lg p-2.5 absolute z-20 bottom-full left-1/2 -translate-x-1/2 mb-2 shadow-lg">
+                                        Số lượng mạch kiến thức cốt lõi của Chương trình GDPT 2018 môn Toán lớp 3 hiện diện trong tập dữ liệu lọc.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kpi-value flex items-baseline space-x-2">
+                                <span id="kpi-categories" class="text-3xl font-extrabold text-amber-500">3</span>
+                                <span class="text-xs font-medium text-slate-500">mạch kiến thức</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-amber-50 text-amber-500 rounded-xl">
+                            <i data-lucide="folder-tree" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 4: REVIEW -->
+                <div class="kpi-card bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 relative overflow-visible">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="kpi-heading flex items-center space-x-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">REVIEW • CẦN BỔ SUNG</span>
+                                <div class="tooltip-container relative inline-block">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 cursor-help"></i>
+                                    <div class="tooltip-text invisible opacity-0 transition-opacity duration-200 w-60 bg-slate-900 text-white text-xs rounded-lg p-2.5 absolute z-20 bottom-full left-1/2 -translate-x-1/2 mb-2 shadow-lg">
+                                        Tổng số lượt chỉ đạt mức "Một phần" hoặc "Chưa tìm thấy", cần giáo viên thiết kế hoạt động dạy học bổ sung.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kpi-value flex items-baseline space-x-2">
+                                <span id="kpi-review" class="text-3xl font-extrabold text-rose-600">7</span>
+                                <span class="text-xs font-medium text-slate-500">mục cần điều chỉnh</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-rose-50 text-rose-600 rounded-xl">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Chart (2/3 width): Grouped/Stacked Bar Chart -->
+                <div class="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800">So sánh mức độ đáp ứng YCCĐ theo Mạch nội dung</h2>
+                            <p class="text-xs text-slate-500">Đối chiếu số lượng YCCĐ đạt mức Đầy đủ, Một phần và Chưa tìm thấy giữa KNTT &amp; Cánh Diều</p>
+                        </div>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start">Biểu đồ đối chiếu</span>
+                    </div>
+                    <div class="relative flex-grow min-h-[280px] w-full">
+                        <canvas id="alignmentBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right Chart (1/3 width): Donut Chart -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+                    <div class="mb-4">
+                        <h2 class="text-base font-bold text-slate-800">Tỷ trọng mức độ bao phủ</h2>
+                        <p class="text-xs text-slate-500">Phân bổ theo 3 mức mã hóa trên tập dữ liệu lọc</p>
+                    </div>
+                    <div class="relative flex-grow min-h-[240px] flex items-center justify-center">
+                        <canvas id="coverageDonutChart"></canvas>
+                    </div>
+                    <div id="donut-summary" class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs">
+                        <!-- Dynamic breakdown injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traceability Table (Bảng truy vết dữ liệu trực tiếp) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h2 class="text-base font-bold text-slate-800">Bảng Truy vết Dữ liệu Minh chứng (Data Traceability)</h2>
+                            <span id="trace-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">52 bản ghi</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Nhấp vào bất kỳ dòng nào để xem chi tiết trích dẫn số trang, hoạt động minh chứng và ghi chú kiểm chứng SGK gốc.</p>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto max-h-[420px]">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                            <tr>
+                                <th class="py-3 px-4">Mã YCCĐ</th>
+                                <th class="py-3 px-4">Bộ SGK</th>
+                                <th class="py-3 px-4">Mạch nội dung</th>
+                                <th class="py-3 px-4 min-w-[260px]">Nội dung Yêu cầu cần đạt</th>
+                                <th class="py-3 px-4 min-w-[180px]">Bài học &amp; Số trang</th>
+                                <th class="py-3 px-4">Mức độ</th>
+                                <th class="py-3 px-4 text-center">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="traceability-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rows injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: MA TRẬN ĐỐI CHIẾU CHI TIẾT (26 YCCĐ)                           -->
+        <!-- ===================================================================== -->
+        <section id="tab2" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800">Ma trận Đối chiếu Song song Chương trình GDPT 2018 – Hai bộ SGK</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Toàn bộ 26 Yêu cầu cần đạt môn Toán Lớp 3 kèm minh chứng trang sách cụ thể</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="exportMatrixToCSV()" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium px-4 py-2 rounded-xl flex items-center space-x-2 shadow-sm transition cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Xuất file Excel / CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Bar for Matrix -->
+                <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="relative md:col-span-2">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="matrix-search" oninput="renderFullMatrix()" placeholder="Tìm kiếm theo mã YCCĐ, nội dung yêu cầu, tên bài học hoặc số trang..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                    </div>
+                    <div>
+                        <select id="matrix-diff-filter" onchange="renderFullMatrix()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 outline-none">
+                            <option value="ALL">Tất cả trạng thái đối chiếu</option>
+                            <option value="DIFF">Chỉ xem các YCCĐ có mức "Một phần" / Khác biệt</option>
+                            <option value="Số và phép tính">Mạch: Số và phép tính (16 YCCĐ)</option>
+                            <option value="Hình học và Đo lường">Mạch: Hình học và Đo lường (8 YCCĐ)</option>
+                            <option value="Một số yếu tố Thống kê và Xác suất">Mạch: Thống kê và Xác suất (2 YCCĐ)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parallel Comparison Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="py-3.5 px-4 w-28">Mã YCCĐ</th>
+                                <th class="py-3.5 px-4 min-w-[260px]">Yêu cầu cần đạt (CT 2018)</th>
+                                <th class="py-3.5 px-4 min-w-[270px] bg-indigo-950/80 border-l border-slate-700">
+                                    SGK 1: Kết nối tri thức với cuộc sống
+                                </th>
+                                <th class="py-3.5 px-4 min-w-[270px] bg-teal-950/80 border-l border-slate-700">
+                                    SGK 2: Cánh Diều
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody" class="divide-y divide-slate-200 text-sm">
+                            <!-- Matrix rows injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: NHẬT KÝ MINH BẠCH AI & KIỂM CHỨNG                             -->
+        <!-- ===================================================================== -->
+        <section id="tab3" class="hidden space-y-6">
+            <!-- AI Audit Summary Cards -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-600">QUY ĐỊNH MINH BẠCH AI • RUBRIC TIÊU CHÍ 3</span>
+                        <h2 class="text-lg font-bold text-slate-800 mt-0.5">Nhật ký Prompt &amp; Quy trình Kiểm chứng Chéo trên SGK Gốc</h2>
+                        <p class="text-xs text-slate-500 mt-1">Nguyên tắc: Không coi đầu ra của AI là chứng cứ độc lập; mọi gợi ý về số trang và mức độ đều được đối chiếu 100% với bản PDF chính thức.</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <label class="text-xs font-medium text-slate-500">Lọc kết quả kiểm chứng:</label>
+                        <select id="ai-log-filter" onchange="renderAILogs()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 focus:ring-2 focus:ring-teal-500 outline-none">
+                            <option value="ALL">Tất cả nhật ký (6 lượt)</option>
+                            <option value="Sai vị trí trang">Lỗi: Sai vị trí tập / số trang</option>
+                            <option value="Đánh giá quá mức">Lỗi: Đánh giá quá mức (Over-rating)</option>
+                            <option value="Chính xác">Đạt kiểm chứng (Chính xác)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Mini Metrics for AI Audit -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-emerald-700">AI gợi ý chính xác hoàn toàn</div>
+                            <div class="text-2xl font-extrabold text-emerald-800 mt-1">50% <span class="text-xs font-normal">(3/6 lượt mẫu)</span></div>
+                        </div>
+                        <i data-lucide="check-circle" class="w-8 h-8 text-emerald-500/60"></i>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-amber-700">Lỗi đánh giá quá mức (Bắt từ khóa)</div>
+                            <div class="text-2xl font-extrabold text-amber-800 mt-1">33.3% <span class="text-xs font-normal">(2/6 lượt mẫu)</span></div>
+                        </div>
+                        <i data-lucide="alert-circle" class="w-8 h-8 text-amber-500/60"></i>
+                    </div>
+                    <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-rose-700">Lỗi ảo giác (Sai tập / Sai số trang)</div>
+                            <div class="text-2xl font-extrabold text-rose-800 mt-1">16.7% <span class="text-xs font-normal">(1/6 lượt mẫu)</span></div>
+                        </div>
+                        <i data-lucide="x-circle" class="w-8 h-8 text-rose-500/60"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Logs Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                            <tr>
+                                <th class="py-3.5 px-4 w-24">Mã Log</th>
+                                <th class="py-3.5 px-4 w-36">Công cụ AI</th>
+                                <th class="py-3.5 px-4 min-w-[240px]">Tóm tắt Prompt &amp; Ngữ cảnh</th>
+                                <th class="py-3.5 px-4 min-w-[220px]">Đầu ra gợi ý của AI</th>
+                                <th class="py-3.5 px-4 min-w-[240px]">Kết quả kiểm chứng trên SGK gốc</th>
+                                <th class="py-3.5 px-4 w-44">Phân loại kiểm chứng</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ai-logs-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: ĐỀ XUẤT DẠY HỌC BỔ SUNG & DANH MỤC NGUỒN                       -->
+        <!-- ===================================================================== -->
+        <section id="tab4" class="hidden space-y-6">
+            
+            <!-- Pedagogical Proposals -->
+            <div>
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NHIỆM VỤ 30 • GIÁ TRỊ NHẬN ĐỊNH &amp; ĐỀ XUẤT CẢI TIẾN</span>
+                    <h2 class="text-lg font-bold text-slate-800">Kịch bản Hoạt động Dạy học Bổ sung (Từ kết quả đối chiếu)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Proposal 1: KNTT -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                        <div class="bg-indigo-900 text-white p-5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-indigo-700 text-indigo-100">Bổ sung cho SGK Kết nối tri thức</span>
+                                <span class="text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded">YCCĐ: TOAN3_26</span>
+                            </div>
+                            <h3 class="text-base font-bold mt-3">Trò chơi trải nghiệm: "Chiếc túi bí mật" (15 phút)</h3>
+                            <p class="text-xs text-indigo-200 mt-1">Lồng ghép vào tiết Luyện tập chung (Bài 35 – Tập 1, tr.97)</p>
+                        </div>
+                        <div class="p-5 space-y-3.5 text-sm text-slate-700 flex-grow">
+                            <div>
+                                <span class="font-semibold text-slate-900 block text-xs uppercase tracking-wider mb-1">1. Khoảng trống phát hiện từ ma trận:</span>
+                                <p class="text-slate-600 text-xs leading-relaxed">SGK KNTT không thiết kế bài học riêng hình thành khái niệm xác suất ở lớp 3 mà chỉ lồng ghép 1 bài tập nhỏ ở cuối học kỳ 1, thiếu hoạt động khám phá trực quan giúp học sinh phân biệt 3 mức độ: <em>chắc chắn, có thể, không thể</em>.</p>
+                            </div>
+                            <div>
+                                <span class="font-semibold text-slate-900 block text-xs uppercase tracking-wider mb-1">2. Chuẩn bị &amp; Tổ chức hoạt động:</span>
+                                <ul class="list-disc pl-5 text-xs text-slate-600 space-y-1">
+                                    <li><strong>Học liệu:</strong> Mỗi nhóm 1 túi vải kín đựng 5 bóng (3 đỏ, 2 xanh), 1 túi đựng toàn bóng đỏ (5 đỏ) và bộ 3 thẻ từ khóa (<em>Chắc chắn – Có thể – Không thể</em>).</li>
+                                    <li><strong>Thực hành:</strong> Học sinh giơ thẻ dự đoán trước khi bốc ngẫu nhiên 1 quả bóng không nhìn vào túi ở các tình huống khác nhau (VD: bốc bóng đỏ ở túi toàn đỏ $\rightarrow$ <em>Chắc chắn</em>; bốc bóng vàng $\rightarrow$ <em>Không thể</em>; bốc bóng xanh ở túi hỗn hợp $\rightarrow$ <em>Có thể</em>).</li>
+                                </ul>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100">
+                                <span class="text-xs font-semibold text-teal-700">Kết quả kỳ vọng:</span>
+                                <span class="text-xs text-slate-600">Bù đắp bước hình thành khái niệm trực quan trước khi học sinh giải quyết bài tập trên giấy.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proposal 2: Cánh Diều -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                        <div class="bg-teal-900 text-white p-5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-teal-700 text-teal-100">Bổ sung cho SGK Cánh Diều</span>
+                                <span class="text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded">YCCĐ: TOAN3_15</span>
+                            </div>
+                            <h3 class="text-base font-bold mt-3">Phiếu học tập thực tế: "Em đi siêu thị cùng mẹ" (15 phút)</h3>
+                            <p class="text-xs text-teal-200 mt-1">Lồng ghép phần Vận dụng – Bài toán giải bằng hai bước tính (Tập 1, tr.93–94)</p>
+                        </div>
+                        <div class="p-5 space-y-3.5 text-sm text-slate-700 flex-grow">
+                            <div>
+                                <span class="font-semibold text-slate-900 block text-xs uppercase tracking-wider mb-1">1. Khoảng trống phát hiện từ ma trận:</span>
+                                <p class="text-slate-600 text-xs leading-relaxed">SGK Cánh Diều trình bày bài toán hai bước tính chủ yếu dưới dạng đề bài lời văn truyền thống đóng khung sẵn dữ kiện, thiếu ngữ liệu dạng bảng giá/hóa đơn mua sắm và bài toán mở nhiều phương án lựa chọn.</p>
+                            </div>
+                            <div>
+                                <span class="font-semibold text-slate-900 block text-xs uppercase tracking-wider mb-1">2. Chuẩn bị &amp; Tổ chức hoạt động:</span>
+                                <ul class="list-disc pl-5 text-xs text-slate-600 space-y-1">
+                                    <li><strong>Học liệu:</strong> Phiếu học tập in bảng niêm yết giá 4 món đồ dùng học tập (Bút chì: 5.000đ, Vở ô ly: 12.000đ, Thước kẻ: 8.000đ, Hộp bút: 35.000đ) và phiếu tiền mệnh giá 50.000đ.</li>
+                                    <li><strong>Thực hành:</strong> Học sinh làm việc theo cặp, tự chọn mua 2 món đồ khác nhau sao cho tổng tiền không vượt quá 50.000đ và tính số tiền người bán cần trả lại (Bước 1: Tính tổng tiền; Bước 2: Tìm tiền thừa).</li>
+                                </ul>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100">
+                                <span class="text-xs font-semibold text-teal-700">Kết quả kỳ vọng:</span>
+                                <span class="text-xs text-slate-600">Phát triển năng lực giải quyết vấn đề toán học gắn với quản lý tài chính cá nhân thực tế.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defense Question Highlight Box -->
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 rounded-2xl shadow-sm border border-slate-700">
+                <div class="flex items-start space-x-3">
+                    <div class="p-2.5 bg-teal-500/20 text-teal-400 rounded-xl shrink-0 mt-0.5">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-400">CÂU HỎI BẢO VỆ ĐỀ 06</span>
+                        <h3 class="text-base sm:text-lg font-bold mt-1">"Vì sao thiếu câu chữ giống hệt không đồng nghĩa SGK không đáp ứng?"</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs text-slate-300">
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-white block mb-1">1. Tính chất "mở" của CT 2018</strong>
+                                Chương trình chỉ quy định chuẩn đầu ra khái quát. Các tác giả SGK được quyền sư phạm hóa bằng ngữ liệu, tình huống và ngôn ngữ gần gũi với tư duy trực quan của học sinh lớp 3.
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-white block mb-1">2. Bản chất hành động nhận thức</strong>
+                                YCCĐ dùng thuật ngữ khoa học (VD: <em>"cấu tạo thập phân của số"</em>), còn SGK dùng lệnh hành động (VD: <em>"Viết số thành tổng các nghìn, trăm, chục, đơn vị"</em>). Dò từ khóa bề mặt sẽ bỏ sót.
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-white block mb-1">3. Tính tích hợp chuỗi hoạt động</strong>
+                                Một YCCĐ có thể không nằm ở một câu chữ đơn lẻ mà được phân bổ xuyên suốt qua kênh hình, phần <em>Khám phá</em> và chuỗi bài tập <em>Luyện tập – Vận dụng</em>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Official Sources Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100">
+                    <h2 class="text-base font-bold text-slate-800">Danh mục Tài liệu Gốc &amp; Siêu dữ liệu Nguồn Pháp lý</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Chuẩn hóa mã tài liệu theo quy định chung của bộ đề thực hành</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                            <tr>
+                                <th class="py-3 px-4">Mã tài liệu</th>
+                                <th class="py-3 px-4">Tên tài liệu chính thức</th>
+                                <th class="py-3 px-4">Cơ quan ban hành / NXB</th>
+                                <th class="py-3 px-4">Năm / Phiên bản</th>
+                                <th class="py-3 px-4">Đường dẫn nguồn hợp pháp</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <tr>
+                                <td class="py-3 px-4 font-mono font-semibold text-indigo-700">DOC_CT_TOAN</td>
+                                <td class="py-3 px-4 font-medium text-slate-800">Chương trình GDPT môn Toán (Thông tư 32/2018/TT-BGDĐT)</td>
+                                <td class="py-3 px-4 text-slate-600">Bộ Giáo dục và Đào tạo</td>
+                                <td class="py-3 px-4 text-slate-600">26/12/2018 (Bản chính thức)</td>
+                                <td class="py-3 px-4 text-teal-600 font-medium">moet.gov.vn (Tr. 36–43)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-mono font-semibold text-indigo-700">DOC_SGK1_T1</td>
+                                <td class="py-3 px-4 font-medium text-slate-800">Toán 3 – Tập một (Bộ Kết nối tri thức với cuộc sống)</td>
+                                <td class="py-3 px-4 text-slate-600">NXB Giáo dục Việt Nam</td>
+                                <td class="py-3 px-4 text-slate-600">2022 (CT GDPT 2018)</td>
+                                <td class="py-3 px-4 text-teal-600 font-medium">hanhtrangso.nxbgd.vn</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-mono font-semibold text-indigo-700">DOC_SGK1_T2</td>
+                                <td class="py-3 px-4 font-medium text-slate-800">Toán 3 – Tập hai (Bộ Kết nối tri thức với cuộc sống)</td>
+                                <td class="py-3 px-4 text-slate-600">NXB Giáo dục Việt Nam</td>
+                                <td class="py-3 px-4 text-slate-600">2022 (CT GDPT 2018)</td>
+                                <td class="py-3 px-4 text-teal-600 font-medium">hanhtrangso.nxbgd.vn</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-mono font-semibold text-indigo-700">DOC_SGK2_T1</td>
+                                <td class="py-3 px-4 font-medium text-slate-800">Toán 3 – Tập một (Bộ Cánh Diều)</td>
+                                <td class="py-3 px-4 text-slate-600">NXB Đại học Sư phạm</td>
+                                <td class="py-3 px-4 text-slate-600">2022 (CT GDPT 2018)</td>
+                                <td class="py-3 px-4 text-teal-600 font-medium">hoc10.vn</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-mono font-semibold text-indigo-700">DOC_SGK2_T2</td>
+                                <td class="py-3 px-4 font-medium text-slate-800">Toán 3 – Tập hai (Bộ Cánh Diều)</td>
+                                <td class="py-3 px-4 text-slate-600">NXB Đại học Sư phạm</td>
+                                <td class="py-3 px-4 text-slate-600">2022 (CT GDPT 2018)</td>
+                                <td class="py-3 px-4 text-teal-600 font-medium">hoc10.vn</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div>Sản phẩm số Tiểu luận Cuối kỳ • <strong>Đề 06: Đối chiếu Chương trình và Sách giáo khoa</strong></div>
+            <div>Dữ liệu đối chiếu thực tế môn Toán Lớp 3 (CT GDPT 2018) • Hỗ trợ lọc &amp; truy vết trực tiếp</div>
+        </div>
+    </footer>
+
+    <!-- Evidence Detail Modal -->
+    <div id="evidence-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <span id="modal-code" class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-teal-600 text-white">TOAN3_01</span>
+                    <span id="modal-book" class="text-sm font-semibold text-slate-200">Kết nối tri thức với cuộc sống</span>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-4 text-sm">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mạch nội dung &amp; Chủ đề</span>
+                    <p id="modal-strand" class="font-medium text-slate-800 mt-0.5">Số và phép tính • Số tự nhiên</p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-1">Nội dung Yêu cầu cần đạt (CT 2018)</span>
+                    <p id="modal-yccd" class="text-slate-900 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-3.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Bài học &amp; Vị trí trang</span>
+                        <p id="modal-lesson" class="font-semibold text-indigo-900"></p>
+                        <p id="modal-page" class="text-xs font-mono text-slate-600 mt-1"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Mức độ đánh giá</span>
+                        <div id="modal-level-badge" class="mt-1"></div>
+                        <p id="modal-audit-status" class="text-xs text-slate-500 mt-1.5"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Hoạt động minh chứng cụ thể trong SGK</span>
+                    <p id="modal-evidence" class="text-slate-700 bg-teal-50/50 border border-teal-100 p-3 rounded-xl leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Nhận xét kiểm chứng sư phạm</span>
+                    <p id="modal-note" class="text-slate-600 text-xs italic"></p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium px-5 py-2 rounded-xl transition cursor-pointer">
+                    Đóng cửa sổ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic & Dataset -->
+    <script>
+        // =========================================================================
+        // 1. DỮ LIỆU CHUẨN HÓA 26 YCCĐ TOÁN LỚP 3 (CT GDPT 2018 vs KNTT & CÁNH DIỀU)
+        // =========================================================================
+        const curriculumData = [
+            {
+                code: "TOAN3_01",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Đọc, viết được các số trong phạm vi 10 000; trong phạm vi 100 000.",
+                kntt: {
+                    lesson: "Bài 45: Các số có bốn chữ số. Số 10 000; Bài 52: Các số có năm chữ số. Số 100 000",
+                    page: "T2 – Tr. 4–6 & Tr. 28–31",
+                    evidence: "Phần Khám phá (tr.4, tr.28) hướng dẫn cấu tạo hàng và cách đọc/viết; Bài 1, 2 phần Hoạt động luyện tập đọc, viết số.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng trọn vẹn cả hai giai đoạn phạm vi 10 000 và 100 000."
+                },
+                cd: {
+                    lesson: "Bài: Các số trong phạm vi 10 000; Các số trong phạm vi 100 000",
+                    page: "T2 – Tr. 4–7 & Tr. 12–15",
+                    evidence: "Khám phá qua thẻ số nghìn/chục nghìn; Bài tập 1, 2, 3 yêu cầu đọc số và viết số theo mẫu.",
+                    level: "Đầy đủ",
+                    note: "Trình bày trực quan, bài tập luyện tập phong phú."
+                }
+            },
+            {
+                code: "TOAN3_02",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Nhận biết được số tròn nghìn, số tròn chục nghìn.",
+                kntt: {
+                    lesson: "Bài 45: Các số có bốn chữ số. Số 10 000; Bài 52: Các số có năm chữ số",
+                    page: "T2 – Tr. 5 & Tr. 29",
+                    evidence: "Phần Khám phá giới thiệu tia số tròn nghìn (1000, 2000... 10000) và tròn chục nghìn (10000, 20000... 100000); Bài 2 tr.6.",
+                    level: "Đầy đủ",
+                    note: "Có hình ảnh khối lập phương và tia số minh họa rõ ràng."
+                },
+                cd: {
+                    lesson: "Bài: Các số trong phạm vi 10 000; Các số trong phạm vi 100 000",
+                    page: "T2 – Tr. 4 & Tr. 12",
+                    evidence: "Hoạt động đếm theo nghìn và chục nghìn ở phần Khám phá; Bài 1 điền số tròn nghìn/tròn chục nghìn còn thiếu.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ yêu cầu nhận biết."
+                }
+            },
+            {
+                code: "TOAN3_03",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Nhận biết được cấu tạo thập phân của một số.",
+                kntt: {
+                    lesson: "Bài 46: So sánh các số trong phạm vi 10 000; Bài 53: Luyện tập chung",
+                    page: "T2 – Tr. 7–8 & Tr. 32",
+                    evidence: "Bài 1 (tr.7) phân tích số thành tổng các nghìn, trăm, chục, đơn vị; Bài 2 (tr.32) viết số thành tổng theo hàng.",
+                    level: "Đầy đủ",
+                    note: "Thể hiện rõ thông qua các bài tập phân tích cấu tạo số theo các hàng."
+                },
+                cd: {
+                    lesson: "Bài: Cấu tạo thập phân của số (Luyện tập các số đến 100 000)",
+                    page: "T2 – Tr. 8–9 & Tr. 16–17",
+                    evidence: "Bảng phân tích các hàng chục nghìn, nghìn, trăm, chục, đơn vị; Bài 2, 3 viết số thành tổng.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_04",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Nhận biết được chữ số La Mã và viết được các số tự nhiên trong phạm vi 20 bằng cách sử dụng chữ số La Mã.",
+                kntt: {
+                    lesson: "Bài 47: Làm quen với chữ số La Mã",
+                    page: "T2 – Tr. 10–11",
+                    evidence: "Khám phá (tr.10) giới thiệu các số I đến XX qua mặt đồng hồ; Bài 1, 2, 3 (tr.11) đọc, viết và xếp que tính chữ số La Mã.",
+                    level: "Đầy đủ",
+                    note: "Đã kiểm chứng: AI từng nhầm bài này ở Tập 1, thực tế nằm ở Tập 2 tr.10."
+                },
+                cd: {
+                    lesson: "Bài: Làm quen với chữ số La Mã",
+                    page: "T1 – Tr. 69–70",
+                    evidence: "Khám phá (tr.69) giới thiệu chữ số La Mã từ I đến XX; Bài 1, 2, 3 (tr.70) đọc và viết các số trong phạm vi 20.",
+                    level: "Đầy đủ",
+                    note: "Cánh Diều bố trí dạy nội dung này ở Học kỳ 1."
+                }
+            },
+            {
+                code: "TOAN3_05",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Nhận biết được thứ tự các số trong mỗi nhóm số đã học. So sánh được hai số trong phạm vi 100 000.",
+                kntt: {
+                    lesson: "Bài 46: So sánh các số trong phạm vi 10 000; Bài 54: So sánh các số trong phạm vi 100 000",
+                    page: "T2 – Tr. 7–9 & Tr. 35–37",
+                    evidence: "Khám phá nêu quy tắc so sánh số chữ số và từng hàng; Bài 1, 2 điền dấu >, <, =.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: So sánh các số trong phạm vi 10 000; So sánh các số trong phạm vi 100 000",
+                    page: "T2 – Tr. 10–11 & Tr. 18–19",
+                    evidence: "Khám phá so sánh số lượng khối lập phương/số dân; Bài 1, 2 luyện tập so sánh hai số.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_06",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Xác định được số lớn nhất hoặc số bé nhất trong một nhóm có không quá 4 số (trong phạm vi 100 000).",
+                kntt: {
+                    lesson: "Bài 54: So sánh các số trong phạm vi 100 000 (Luyện tập)",
+                    page: "T2 – Tr. 36–37",
+                    evidence: "Bài 2 (tr.36) tìm số lớn nhất, số bé nhất trong nhóm 4 số ghi trên các thẻ/con vật.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đúng giới hạn không quá 4 số."
+                },
+                cd: {
+                    lesson: "Bài: So sánh các số trong phạm vi 100 000",
+                    page: "T2 – Tr. 19",
+                    evidence: "Bài 3 (tr.19) yêu cầu chọn số lớn nhất, số bé nhất trong nhóm 4 số đã cho.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_07",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Thực hiện được việc sắp xếp các số theo thứ tự (từ bé đến lớn hoặc ngược lại) trong một nhóm có không quá 4 số.",
+                kntt: {
+                    lesson: "Bài 46 (Luyện tập tr.9) & Bài 54 (Luyện tập tr.37)",
+                    page: "T2 – Tr. 9 & Tr. 37",
+                    evidence: "Bài 3 (tr.9) và Bài 3 (tr.37) yêu cầu sắp xếp 4 số theo thứ tự từ bé đến lớn và từ lớn đến bé.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ cả hai chiều sắp xếp."
+                },
+                cd: {
+                    lesson: "Bài: So sánh các số trong phạm vi 100 000",
+                    page: "T2 – Tr. 19",
+                    evidence: "Bài 4 (tr.19) sắp xếp các số theo thứ tự từ bé đến lớn / từ lớn đến bé (nhóm 4 số).",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_08",
+                strand: "Số và phép tính",
+                topic: "Số tự nhiên (phạm vi 10 000 và 100 000)",
+                yccd: "Làm quen với việc làm tròn số đến tròn chục, tròn trăm, tròn nghìn, tròn chục nghìn.",
+                kntt: {
+                    lesson: "Bài 57: Làm tròn số đến hàng chục, hàng trăm; Bài 58: Làm tròn số đến hàng nghìn, hàng chục nghìn",
+                    page: "T2 – Tr. 48–51",
+                    evidence: "Khám phá dùng tia số minh họa khoảng cách tới số tròn chục/trăm/nghìn; Bài 1, 2 thực hành làm tròn.",
+                    level: "Đầy đủ",
+                    note: "Tách thành 2 bài riêng biệt, dễ tiếp thu với học sinh."
+                },
+                cd: {
+                    lesson: "Bài: Làm tròn số đến hàng chục, hàng trăm (T1); Làm tròn số đến hàng nghìn, hàng chục nghìn (T2)",
+                    page: "T1 – Tr. 67–68 & T2 – Tr. 20–21",
+                    evidence: "Khám phá giới thiệu quy tắc làm tròn qua tia số; Bài 1, 2, 3 luyện tập làm tròn số.",
+                    level: "Đầy đủ",
+                    note: "Phân bổ hợp lý theo vòng số ở Tập 1 và Tập 2."
+                }
+            },
+            {
+                code: "TOAN3_09",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Thực hiện được phép cộng, phép trừ các số có đến 5 chữ số (có nhớ không quá hai lượt và không liên tiếp).",
+                kntt: {
+                    lesson: "Bài 60: Phép cộng trong phạm vi 100 000; Bài 61: Phép trừ trong phạm vi 100 000",
+                    page: "T2 – Tr. 57–62",
+                    evidence: "Khám phá hướng dẫn đặt tính rồi tính; Bài 1, 2 luyện tập cộng trừ có nhớ không quá 2 lượt không liên tiếp.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Phép cộng trong phạm vi 100 000; Phép trừ trong phạm vi 100 000",
+                    page: "T2 – Tr. 53–58",
+                    evidence: "Phần Khám phá minh họa quy trình đặt tính; Bài 1, 2, 3 luyện tập đặt tính rồi tính.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_10",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Thực hiện được phép nhân với số có một chữ số (có nhớ không quá hai lượt và không liên tiếp).",
+                kntt: {
+                    lesson: "Bài 66: Nhân số có năm chữ số với số có một chữ số",
+                    page: "T2 – Tr. 78–80",
+                    evidence: "Khám phá (tr.78) ví dụ nhân có nhớ 2 lượt không liên tiếp; Bài 1, 2, 3 thực hành đặt tính rồi tính.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Nhân số có năm chữ số với số có một chữ số",
+                    page: "T2 – Tr. 65–67",
+                    evidence: "Khám phá hướng dẫn nhân theo từng hàng từ phải sang trái; Bài 1, 2 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_11",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Thực hiện được phép chia cho số có một chữ số (chia hết và chia có dư).",
+                kntt: {
+                    lesson: "Bài 67: Chia số có năm chữ số cho số có một chữ số",
+                    page: "T2 – Tr. 81–84",
+                    evidence: "Khám phá ví dụ phép chia hết và phép chia có dư; Bài 1, 2 phần Hoạt động & Luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Bao phủ đủ cả hai trường hợp chia hết và chia có dư."
+                },
+                cd: {
+                    lesson: "Bài: Chia số có năm chữ số cho số có một chữ số",
+                    page: "T2 – Tr. 69–72",
+                    evidence: "Khám phá trình bày từng lượt chia; Bài 1, 2 thực hành chia hết và chia có dư.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_12",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Thực hiện được cộng, trừ, nhân, chia nhẩm trong những trường hợp đơn giản.",
+                kntt: {
+                    lesson: "Bài 50: Chu vi hình... & Bài 60, 61, 66, 67 (Mục Tính nhẩm)",
+                    page: "T2 – Tr. 58, 61, 79, 82",
+                    evidence: "Các bài tập 'Tính nhẩm' với số tròn nghìn, tròn chục nghìn (VD: 30 000 + 40 000; 20 000 × 3; 60 000 : 2).",
+                    level: "Đầy đủ",
+                    note: "Hệ thống bài tập tính nhẩm xuất hiện đều đặn sau mỗi phép tính."
+                },
+                cd: {
+                    lesson: "Bài: Cộng, trừ, nhân, chia nhẩm (Lồng ghép trong các bài phép tính T1 & T2)",
+                    page: "T2 – Tr. 54, 57, 66, 70",
+                    evidence: "Bài 1 ở các tiết Luyện tập yêu cầu tính nhẩm các số tròn trăm, tròn nghìn, tròn chục nghìn.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_13",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Tính được giá trị của biểu thức số có đến hai dấu phép tính và không có dấu ngoặc; có đến hai dấu phép tính và có dấu ngoặc.",
+                kntt: {
+                    lesson: "Bài 38: Biểu thức số. Tính giá trị của biểu thức số",
+                    page: "T1 – Tr. 105–109",
+                    evidence: "Chia làm 3 tiết rõ ràng: không có dấu ngoặc (cộng/trừ, nhân/chia) và có dấu ngoặc; Bài 1, 2 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Thiết kế rất bài bản, chia nhỏ từng quy tắc."
+                },
+                cd: {
+                    lesson: "Bài: Làm quen với biểu thức số; Tính giá trị của biểu thức số",
+                    page: "T1 – Tr. 87–92",
+                    evidence: "Khám phá nêu quy tắc tính trong ngoặc trước, nhân chia trước cộng trừ sau; Bài 1, 2, 3 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_14",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Tìm được thành phần chưa biết của phép tính thông qua các giá trị đã biết.",
+                kntt: {
+                    lesson: "Bài 2: Ôn tập phép cộng, trừ (tr.9) & Bài 13: Tìm thành phần trong phép nhân, phép chia",
+                    page: "T1 – Tr. 9 & Tr. 39–41",
+                    evidence: "Bài 2 (tr.9) tìm số hạng/số bị trừ; Khám phá & Bài 1, 2 (tr.39–41) tìm thừa số, số bị chia, số chia.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ 4 phép tính."
+                },
+                cd: {
+                    lesson: "Bài: Tìm thành phần chưa biết của phép tính (2 bài riêng biệt)",
+                    page: "T1 – Tr. 75–78",
+                    evidence: "Bài tr.75–76 tìm thành phần phép cộng, trừ; Bài tr.77–78 tìm thành phần phép nhân, chia.",
+                    level: "Đầy đủ",
+                    note: "Tách thành 2 bài học độc lập, hệ thống bài tập rõ ràng."
+                }
+            },
+            {
+                code: "TOAN3_15",
+                strand: "Số và phép tính",
+                topic: "Các phép tính với số tự nhiên",
+                yccd: "Giải quyết được một số vấn đề gắn với việc giải các bài toán có đến hai bước tính liên quan đến ý nghĩa thực tế của phép tính.",
+                kntt: {
+                    lesson: "Bài 39: So sánh số lớn gấp mấy lần số bé & Bài 40: Giải bài toán có đến hai bước tính",
+                    page: "T1 – Tr. 110–113",
+                    evidence: "Khám phá dùng sơ đồ đoạn thẳng; Bài 1, 2, 3 gắn với các tình huống thực tế (mua bán, đo lường, gấp/giảm).",
+                    level: "Đầy đủ",
+                    note: "Ngữ liệu đa dạng, có sơ đồ tư duy trực quan."
+                },
+                cd: {
+                    lesson: "Bài: Bài toán giải bằng hai bước tính",
+                    page: "T1 – Tr. 93–94",
+                    evidence: "Khám phá và Bài 1, 2, 3 chủ yếu là bài toán lời văn truyền thống đóng khung sẵn dữ kiện, thiếu ngữ liệu hóa đơn/bảng biểu mở.",
+                    level: "Một phần",
+                    note: "Cần bổ sung hoạt động vận dụng tình huống thực tế mở (xem Đề xuất 2 ở Tab 4)."
+                }
+            },
+            {
+                code: "TOAN3_16",
+                strand: "Số và phép tính",
+                topic: "Phân số",
+                yccd: "Nhận biết được về 1/2, 1/3, 1/4, 1/5, 1/6, 1/7, 1/8, 1/9 thông qua các hình ảnh trực quan.",
+                kntt: {
+                    lesson: "Bài 14: Một phần mấy",
+                    page: "T1 – Tr. 42–45",
+                    evidence: "Khám phá chia hình tròn, hình vuông thành các phần bằng nhau từ 1/2 đến 1/9; Bài 1, 2 nhận diện hình đã tô màu.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đủ toàn bộ các phân số từ 1/2 đến 1/9."
+                },
+                cd: {
+                    lesson: "Bài: Một phần hai. Một phần tư; Một phần ba, một phần năm, một phần sáu; Một phần bảy, một phần tám, một phần chín",
+                    page: "T1 – Tr. 56–61",
+                    evidence: "Chia làm 3 bài học liên tiếp giúp học sinh nhận biết sâu từng nhóm phân số qua hình ảnh trực quan.",
+                    level: "Đầy đủ",
+                    note: "Chia nhỏ thành 3 bài giúp giảm tải nhận thức cho học sinh."
+                }
+            },
+            {
+                code: "TOAN3_17",
+                strand: "Hình học và Đo lường",
+                topic: "Hình học trực quan",
+                yccd: "Nhận biết được điểm ở giữa, trung điểm của đoạn thẳng.",
+                kntt: {
+                    lesson: "Bài 33: Điểm ở giữa. Trung điểm của đoạn thẳng",
+                    page: "T1 – Tr. 91–92",
+                    evidence: "Khám phá phân biệt 3 điểm thẳng hàng (điểm ở giữa) và chia đoạn thẳng làm 2 phần bằng nhau (trung điểm); Bài 1, 2.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Điểm ở giữa. Trung điểm của đoạn thẳng",
+                    page: "T1 – Tr. 81–82",
+                    evidence: "Khám phá dùng thước kẻ đo độ dài để xác định trung điểm; Bài 1, 2, 3 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_18",
+                strand: "Hình học và Đo lường",
+                topic: "Hình học trực quan",
+                yccd: "Nhận biết được góc, góc vuông, góc không vuông.",
+                kntt: {
+                    lesson: "Bài 17: Hình tròn. Tâm, bán kính, đường kính... & Bài 18: Góc, Góc vuông, góc không vuông",
+                    page: "T1 – Tr. 54–56",
+                    evidence: "Khám phá hướng dẫn dùng ê-ke kiểm tra góc vuông và góc không vuông; Bài 1, 2 thực hành tìm góc vuông.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Góc vuông, góc không vuông",
+                    page: "T1 – Tr. 83–84",
+                    evidence: "Khám phá giới thiệu đỉnh, cạnh của góc và cách đặt ê-ke; Bài 1, 2 luyện tập nhận diện góc.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_19",
+                strand: "Hình học và Đo lường",
+                topic: "Hình học trực quan",
+                yccd: "Nhận biết được hình tam giác, hình tứ giác; nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, góc của hình chữ nhật, hình vuông.",
+                kntt: {
+                    lesson: "Bài 19: Hình tam giác, hình tứ giác. Hình chữ nhật, hình vuông",
+                    page: "T1 – Tr. 57–59",
+                    evidence: "Khám phá đếm số đỉnh, cạnh, góc vuông của hình chữ nhật và hình vuông; Bài 1, 2, 3 nhận diện hình.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Hình tam giác. Hình tứ giác; Hình chữ nhật. Hình vuông",
+                    page: "T1 – Tr. 85–86",
+                    evidence: "Khám phá nêu đặc điểm 4 góc vuông, các cạnh bằng nhau; Bài 1, 2 thực hành vẽ và nhận biết yếu tố hình.",
+                    level: "Đầy đủ",
+                    note: "Đã kiểm chứng: AI xác định chính xác 100% bài và trang sách."
+                }
+            },
+            {
+                code: "TOAN3_20",
+                strand: "Hình học và Đo lường",
+                topic: "Hình học trực quan",
+                yccd: "Nhận biết được một số yếu tố cơ bản như tâm, bán kính, đường kính của hình tròn.",
+                kntt: {
+                    lesson: "Bài 17: Hình tròn. Tâm, bán kính, đường kính của hình tròn",
+                    page: "T1 – Tr. 52–53",
+                    evidence: "Khám phá chỉ rõ tâm O, bán kính OM, đường kính AB và mối quan hệ độ dài; Bài 1, 2 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Hình tròn. Tâm, đường kính, bán kính",
+                    page: "T1 – Tr. 79–80",
+                    evidence: "Khám phá qua hình ảnh bánh xe/đồng hồ; Bài 1, 2 xác định tâm, bán kính, đường kính.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_21",
+                strand: "Hình học và Đo lường",
+                topic: "Hình học trực quan",
+                yccd: "Nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, mặt của khối lập phương, khối hộp chữ nhật.",
+                kntt: {
+                    lesson: "Bài 31: Hình bình hành... & Bài 32: Khối lập phương, khối hộp chữ nhật",
+                    page: "T1 – Tr. 89–90",
+                    evidence: "Khám phá đếm đủ 8 đỉnh, 12 cạnh, 6 mặt của khối lập phương và khối hộp chữ nhật; Bài 1, 2 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Khối lập phương. Khối hộp chữ nhật",
+                    page: "T2 – Tr. 32–33",
+                    evidence: "Khám phá qua mô hình xúc xắc và hộp quà; Bài 1, 2 đếm số đỉnh, cạnh, mặt.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_22",
+                strand: "Hình học và Đo lường",
+                topic: "Đo lường",
+                yccd: "Nhận biết được các đơn vị đo độ dài mi-li-mét (mm); đo diện tích xăng-ti-mét vuông (cm²); đo khối lượng gam (g); đo dung tích mi-li-lít (ml).",
+                kntt: {
+                    lesson: "Bài 15: Mi-li-mét (T1 tr.46); Bài 22: Mi-li-lít (T1 tr.65); Bài 23: Gam (T1 tr.67); Bài 69: Diện tích hình chữ nhật... (T2 tr.89)",
+                    page: "T1 – Tr. 46, 65, 67 & T2 – Tr. 89",
+                    evidence: "Mỗi đơn vị đo (mm, ml, g, cm²) đều được thiết kế thành 1 bài học chuyên biệt kèm hoạt động thực hành đo.",
+                    level: "Đầy đủ",
+                    note: "Bao phủ trọn vẹn cả 4 đại lượng đo lường mới ở lớp 3."
+                },
+                cd: {
+                    lesson: "Bài: Mi-li-mét (T1 tr.26); Gam (T1 tr.62); Mi-li-lít (T1 tr.64); Xăng-ti-mét vuông (T2 tr.76)",
+                    page: "T1 – Tr. 26, 62, 64 & T2 – Tr. 76",
+                    evidence: "Có đủ 4 bài học giới thiệu biểu tượng, ký hiệu và cách đọc/viết đơn vị đo mm, g, ml, cm².",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_23",
+                strand: "Hình học và Đo lường",
+                topic: "Đo lường",
+                yccd: "Tính được chu vi hình tam giác, hình tứ giác, hình chữ nhật, hình vuông; tính được diện tích hình chữ nhật, hình vuông.",
+                kntt: {
+                    lesson: "Bài 49: Chu vi hình tam giác, tứ giác (T2 tr.18); Bài 50: Chu vi hình chữ nhật, hình vuông (T2 tr.21); Bài 70: Diện tích hình chữ nhật, hình vuông (T2 tr.92)",
+                    page: "T2 – Tr. 18–24 & Tr. 92–95",
+                    evidence: "Chia thành các bài độc lập cho chu vi và diện tích; có quy tắc rõ ràng và bài tập vận dụng thực tế.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Chu vi hình tam giác, tứ giác, hình chữ nhật, hình vuông (T2 tr.26–31); Diện tích hình chữ nhật, hình vuông (T2 tr.78–81)",
+                    page: "T2 – Tr. 26–31 & Tr. 78–81",
+                    evidence: "Khám phá hình thành công thức tính chu vi và diện tích qua lưới ô vuông; Bài 1, 2, 3 luyện tập.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_24",
+                strand: "Hình học và Đo lường",
+                topic: "Đo lường",
+                yccd: "Đọc được giờ chính xác đến từng phút trên đồng hồ; nhận biết được các tháng trong năm và số ngày trong từng tháng.",
+                kntt: {
+                    lesson: "Bài 29: Xem đồng hồ (T1 tr.83) & Bài 56: Tháng, năm (T2 tr.45)",
+                    page: "T1 – Tr. 83–85 & T2 – Tr. 45–47",
+                    evidence: "Bài 29 hướng dẫn đọc giờ hơn, giờ kém đến từng phút; Bài 56 hướng dẫn xem tờ lịch năm và quy tắc nắm bàn tay tính số ngày.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ cả hai nội dung thời gian."
+                },
+                cd: {
+                    lesson: "Bài: Xem đồng hồ (T1 tr.34) & Bài: Tháng - Năm (T2 tr.22)",
+                    page: "T1 – Tr. 34–35 & T2 – Tr. 22–23",
+                    evidence: "Khám phá cách đọc giờ chính xác đến từng phút; Bài Tháng - Năm liệt kê số ngày của 12 tháng.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_25",
+                strand: "Một số yếu tố Thống kê và Xác suất",
+                topic: "Thu thập, phân loại, ghi chép số liệu",
+                yccd: "Đọc và mô tả được các số liệu ở dạng bảng; nhận xét được một số thông tin đơn giản từ bảng số liệu.",
+                kntt: {
+                    lesson: "Bài 73: Thu thập, phân loại, ghi chép số liệu. Bảng số liệu",
+                    page: "T2 – Tr. 103–105",
+                    evidence: "Khám phá hướng dẫn kiểm đếm và lập bảng số liệu; Bài 1, 2 đọc số liệu và trả lời câu hỏi nhận xét so sánh.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                },
+                cd: {
+                    lesson: "Bài: Thu thập, phân loại, ghi chép số liệu thống kê; Bảng số liệu thống kê",
+                    page: "T2 – Tr. 84–87",
+                    evidence: "Khám phá hướng dẫn ghi chép kiểm đếm bằng vạch; Bài 1, 2 đọc và nhận xét thông tin từ bảng.",
+                    level: "Đầy đủ",
+                    note: "Đáp ứng đầy đủ."
+                }
+            },
+            {
+                code: "TOAN3_26",
+                strand: "Một số yếu tố Thống kê và Xác suất",
+                topic: "Khả năng xảy ra của một sự kiện",
+                yccd: "Nhận biết được một số tình huống liên quan đến khả năng xảy ra (có thể, chắc chắn, không thể) của một sự kiện.",
+                kntt: {
+                    lesson: "Bài 35: Luyện tập chung (Lồng ghép Bài 4)",
+                    page: "T1 – Tr. 97 (Bài 4)",
+                    evidence: "Không có bài học chuyên biệt hình thành khái niệm ở lớp 3; chỉ lồng ghép 1 bài tập nhỏ về chọn khả năng xảy ra ở cuối HK1.",
+                    level: "Một phần",
+                    note: "Phát hiện trọng tâm: Thiếu tiết khám phá khái niệm, cần bổ sung trò chơi trải nghiệm (xem Đề xuất 1 ở Tab 4)."
+                },
+                cd: {
+                    lesson: "Bài: Khả năng xảy ra của một sự kiện",
+                    page: "T1 – Tr. 112–113",
+                    evidence: "Thiết kế thành 1 bài học độc lập; Khám phá minh họa tung đồng xu/bốc bóng; Bài 1, 2, 3 luyện tập đủ 3 thuật ngữ chắc chắn, có thể, không thể.",
+                    level: "Đầy đủ",
+                    note: "Cánh Diều đầu tư bài học riêng biệt rất rõ ràng cho mạch Xác suất."
+                }
+            }
+        ];
+
+        // =========================================================================
+        // 2. DỮ LIỆU NHẬT KÝ MINH BẠCH AI & KIỂM CHỨNG (TAB 3)
+        // =========================================================================
+        const aiLogsData = [
+            {
+                id: "LOG_01",
+                tool: "ChatGPT (GPT-4o)",
+                prompt: "Prompt 1: Ghép nối YCCĐ TOAN3_04 (Chữ số La Mã) với Mục lục SGK Toán 3 KNTT và Cánh Diều.",
+                aiOutput: "AI trả lời bài 'Làm quen với chữ số La Mã' của KNTT nằm ở Tập 1 trang 45; của Cánh Diều nằm ở Tập 1 trang 69.",
+                verification: "Mở SGK KNTT Tập 1 tr.45 thực tế là bài 'Luyện tập chung'. Bài chữ số La Mã nằm ở Tập 2 trang 10–11. SGK Cánh Diều đúng Tập 1 tr.69.",
+                category: "Sai vị trí trang"
+            },
+            {
+                id: "LOG_02",
+                tool: "ChatGPT (GPT-4o)",
+                prompt: "Prompt 2: Đánh giá mức độ đáp ứng YCCĐ TOAN3_26 (Khả năng xảy ra sự kiện: có thể, chắc chắn, không thể) của SGK KNTT.",
+                aiOutput: "AI kết luận SGK KNTT đáp ứng mức 'Đầy đủ' vì trong sách có xuất hiện các từ khóa 'có thể, chắc chắn' ở phần bài tập.",
+                verification: "Kiểm tra thực tế: KNTT không có bài học riêng hình thành khái niệm này ở lớp 3 mà chỉ lồng ghép 1 bài tập nhỏ ở T1 tr.97. Điều chỉnh từ Đầy đủ xuống 'Một phần'.",
+                category: "Đánh giá quá mức"
+            },
+            {
+                id: "LOG_03",
+                tool: "ChatGPT (GPT-4o)",
+                prompt: "Prompt 2: Tìm minh chứng và đánh giá YCCĐ TOAN3_15 (Giải bài toán có đến hai bước tính gắn ý nghĩa thực tế) trong SGK Cánh Diều.",
+                aiOutput: "AI gợi ý Bài 'Bài toán giải bằng hai bước tính' (T1 tr.93–94) và đánh giá mức 'Đầy đủ' vì có đủ 3 bài tập lời văn.",
+                verification: "Đối chiếu trang 93–94 SGK CD: Đúng tên bài và số trang, nhưng các bài tập đều đóng khung dạng lời văn truyền thống, thiếu ngữ liệu thực tế mở (hóa đơn/bảng giá). Điều chỉnh xuống 'Một phần'.",
+                category: "Đánh giá quá mức"
+            },
+            {
+                id: "LOG_04",
+                tool: "ChatGPT (GPT-4o)",
+                prompt: "Prompt 2: Tìm minh chứng cho YCCĐ TOAN3_19 (Nhận biết đỉnh, cạnh, góc của hình chữ nhật, hình vuông) trong SGK Cánh Diều.",
+                aiOutput: "AI liệt kê bài 'Hình tam giác. Hình tứ giác; Hình chữ nhật. Hình vuông' (T1 tr.85–86) và chỉ đúng Bài 1, 2 luyện tập đếm đỉnh, cạnh, góc.",
+                verification: "Mở SGK CD Tập 1 trang 85–86: Khớp 100% tên bài, số trang và nội dung hoạt động minh chứng.",
+                category: "Chính xác"
+            },
+            {
+                id: "LOG_05",
+                tool: "Claude 3.5 Sonnet",
+                prompt: "Prompt 2: Đối chiếu YCCĐ TOAN3_08 (Làm tròn số đến tròn chục, trăm, nghìn, chục nghìn) trên SGK KNTT.",
+                aiOutput: "AI chỉ ra 2 bài học liên tiếp: Bài 57 (T2 tr.48–49) và Bài 58 (T2 tr.50–51) sử dụng tia số minh họa và đánh giá mức 'Đầy đủ'.",
+                verification: "Kiểm tra trên Hành trang số: Khớp hoàn toàn về số hiệu bài, số trang và phương pháp dùng tia số.",
+                category: "Chính xác"
+            },
+            {
+                id: "LOG_06",
+                tool: "Claude 3.5 Sonnet",
+                prompt: "Prompt 2: Đối chiếu YCCĐ TOAN3_22 (Đơn vị đo mm, cm², g, ml) trên cả hai bộ sách KNTT và Cánh Diều.",
+                aiOutput: "AI liệt kê chính xác 4 bài học độc lập tương ứng với 4 đơn vị đo ở cả hai bộ sách và xếp mức 'Đầy đủ'.",
+                verification: "Đối chiếu mục lục và nội dung từng bài ở Tập 1 & Tập 2 của hai bộ sách: Chính xác 100%.",
+                category: "Chính xác"
+            }
+        ];
+
+        // =========================================================================
+        // 3. CHUYỂN ĐỔI DỮ LIỆU DẠNG DỌC (UNPIVOT) CHO DASHBOARD & BỘ LỌC ĐỒNG BỘ
+        // =========================================================================
+        function getFlattenedRecords() {
+            const records = [];
+            curriculumData.forEach(item => {
+                records.push({
+                    code: item.code,
+                    strand: item.strand,
+                    topic: item.topic,
+                    yccd: item.yccd,
+                    bookKey: "KNTT",
+                    bookName: "Kết nối tri thức với cuộc sống",
+                    lesson: item.kntt.lesson,
+                    page: item.kntt.page,
+                    evidence: item.kntt.evidence,
+                    level: item.kntt.level,
+                    note: item.kntt.note
+                });
+                records.push({
+                    code: item.code,
+                    strand: item.strand,
+                    topic: item.topic,
+                    yccd: item.yccd,
+                    bookKey: "CD",
+                    bookName: "Cánh Diều",
+                    lesson: item.cd.lesson,
+                    page: item.cd.page,
+                    evidence: item.cd.evidence,
+                    level: item.cd.level,
+                    note: item.cd.note
+                });
+            });
+            return records;
+        }
+
+        const allRecords = getFlattenedRecords();
+        let barChartInstance = null;
+        let donutChartInstance = null;
+
+        // =========================================================================
+        // 4. ĐIỀU HƯỚNG TAB
+        // =========================================================================
+        function switchTab(tabId) {
+            ['tab1', 'tab2', 'tab3', 'tab4'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                const btn = document.getElementById('btn-' + id);
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+        }
+
+        // =========================================================================
+        // 5. LOGIC BỘ LỌC DASHBOARD, KPI, BIỂU ĐỒ & BẢNG TRUY VẾT (TAB 1)
+        // =========================================================================
+        function getLevelBadgeHTML(level) {
+            if (level === "Đầy đủ") {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Đầy đủ</span>`;
+            } else if (level === "Một phần") {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">Một phần</span>`;
+            } else {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">Chưa tìm thấy</span>`;
+            }
+        }
+
+        function applyDashboardFilters() {
+            const bookVal = document.getElementById('filter-book').value;
+            const strandVal = document.getElementById('filter-strand').value;
+            const levelVal = document.getElementById('filter-level').value;
+
+            const filtered = allRecords.filter(r => {
+                const matchBook = (bookVal === 'ALL') || (r.bookKey === bookVal);
+                const matchStrand = (strandVal === 'ALL') || (r.strand === strandVal);
+                const matchLevel = (levelVal === 'ALL') || (r.level === levelVal);
+                return matchBook && matchStrand && matchLevel;
+            });
+
+            updateKPIs(filtered);
+            updateCharts(filtered, bookVal, strandVal);
+            renderTraceabilityTable(filtered);
+        }
+
+        function resetDashboardFilters() {
+            document.getElementById('filter-book').value = 'ALL';
+            document.getElementById('filter-strand').value = 'ALL';
+            document.getElementById('filter-level').value = 'ALL';
+            applyDashboardFilters();
+        }
+
+        function updateKPIs(filtered) {
+            const totalRecords = filtered.length;
+            const uniqueYCCD = new Set(filtered.map(r => r.code)).size;
+            const fullCount = filtered.filter(r => r.level === "Đầy đủ").length;
+            const reviewCount = filtered.filter(r => r.level === "Một phần" || r.level === "Chưa tìm thấy").length;
+            const uniqueStrands = new Set(filtered.map(r => r.strand)).size;
+
+            const coveragePct = totalRecords > 0 ? ((fullCount / totalRecords) * 100).toFixed(1) : "0.0";
+
+            document.getElementById('kpi-records').textContent = totalRecords;
+            document.getElementById('kpi-records-sub').textContent = `bản ghi (${uniqueYCCD} YCCĐ)`;
+            document.getElementById('kpi-coverage').textContent = `${coveragePct}%`;
+            document.getElementById('kpi-coverage-count').textContent = `(${fullCount}/${totalRecords} lượt)`;
+            document.getElementById('kpi-categories').textContent = uniqueStrands;
+            document.getElementById('kpi-review').textContent = reviewCount;
+            document.getElementById('trace-badge').textContent = `${totalRecords} bản ghi`;
+        }
+
+        function updateCharts(filtered, bookVal, strandVal) {
+            // 1. Update Donut Chart
+            const fullCount = filtered.filter(r => r.level === "Đầy đủ").length;
+            const partialCount = filtered.filter(r => r.level === "Một phần").length;
+            const missingCount = filtered.filter(r => r.level === "Chưa tìm thấy").length;
+
+            if (donutChartInstance) donutChartInstance.destroy();
+            const ctxDonut = document.getElementById('coverageDonutChart').getContext('2d');
+            donutChartInstance = new Chart(ctxDonut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Đầy đủ', 'Một phần', 'Chưa tìm thấy'],
+                    datasets: [{
+                        data: [fullCount, partialCount, missingCount],
+                        backgroundColor: ['#0d9488', '#f59e0b', '#e11d48'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, padding: 16, font: { family: 'Inter', size: 12 } }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('donut-summary').innerHTML = `
+                <div class="p-2 rounded-lg bg-teal-50">
+                    <span class="block text-teal-700 font-bold text-sm">${fullCount}</span>
+                    <span class="text-slate-500">Đầy đủ</span>
+                </div>
+                <div class="p-2 rounded-lg bg-amber-50">
+                    <span class="block text-amber-700 font-bold text-sm">${partialCount}</span>
+                    <span class="text-slate-500">Một phần</span>
+                </div>
+                <div class="p-2 rounded-lg bg-rose-50">
+                    <span class="block text-rose-700 font-bold text-sm">${missingCount}</span>
+                    <span class="text-slate-500">Chưa tìm thấy</span>
+                </div>
+            `;
+
+            // 2. Update Bar Chart (Grouped by Strand & Book)
+            const strands = ["Số và phép tính", "Hình học và Đo lường", "Một số yếu tố Thống kê và Xác suất"];
+            const shortLabels = ["Số & Phép tính", "Hình học & Đo lường", "Thống kê & Xác suất"];
+
+            const knttFull = strands.map(s => filtered.filter(r => r.strand === s && r.bookKey === 'KNTT' && r.level === 'Đầy đủ').length);
+            const knttPartial = strands.map(s => filtered.filter(r => r.strand === s && r.bookKey === 'KNTT' && r.level !== 'Đầy đủ').length);
+            const cdFull = strands.map(s => filtered.filter(r => r.strand === s && r.bookKey === 'CD' && r.level === 'Đầy đủ').length);
+            const cdPartial = strands.map(s => filtered.filter(r => r.strand === s && r.bookKey === 'CD' && r.level !== 'Đầy đủ').length);
+
+            const datasets = [];
+            if (bookVal === 'ALL' || bookVal === 'KNTT') {
+                datasets.push({
+                    label: 'KNTT - Đầy đủ',
+                    data: knttFull,
+                    backgroundColor: '#3b82f6',
+                    stack: 'KNTT',
+                    borderRadius: 4
+                });
+                datasets.push({
+                    label: 'KNTT - Một phần / Thiếu',
+                    data: knttPartial,
+                    backgroundColor: '#93c5fd',
+                    stack: 'KNTT',
+                    borderRadius: 4
+                });
+            }
+            if (bookVal === 'ALL' || bookVal === 'CD') {
+                datasets.push({
+                    label: 'Cánh Diều - Đầy đủ',
+                    data: cdFull,
+                    backgroundColor: '#0d9488',
+                    stack: 'CD',
+                    borderRadius: 4
+                });
+                datasets.push({
+                    label: 'Cánh Diều - Một phần / Thiếu',
+                    data: cdPartial,
+                    backgroundColor: '#fcd34d',
+                    stack: 'CD',
+                    borderRadius: 4
+                });
+            }
+
+            if (barChartInstance) barChartInstance.destroy();
+            const ctxBar = document.getElementById('alignmentBarChart').getContext('2d');
+            barChartInstance = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: shortLabels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', size: 12, weight: '500' } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 2, font: { family: 'Inter', size: 11 } },
+                            title: { display: true, text: 'Số lượng YCCĐ', font: { family: 'Inter', size: 11 } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, padding: 14, font: { family: 'Inter', size: 11 } }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTraceabilityTable(filtered) {
+            const tbody = document.getElementById('traceability-tbody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">Không có bản ghi nào khớp với điều kiện lọc hiện tại.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((r, idx) => {
+                const bookBadge = r.bookKey === 'KNTT'
+                    ? `<span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Kết nối tri thức</span>`
+                    : `<span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">Cánh Diều</span>`;
+
+                return `
+                    <tr onclick="openEvidenceModal('${r.code}', '${r.bookKey}')" class="hover:bg-slate-50/90 transition cursor-pointer group">
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-slate-700">${r.code}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">${bookBadge}</td>
+                        <td class="py-3 px-4 text-xs text-slate-500">${r.strand}</td>
+                        <td class="py-3 px-4 text-slate-800 text-xs sm:text-sm line-clamp-2 max-w-md">${r.yccd}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">
+                            <div class="font-medium text-slate-800 truncate max-w-[200px]">${r.lesson}</div>
+                            <div class="font-mono text-slate-400 mt-0.5">${r.page}</div>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap">${getLevelBadgeHTML(r.level)}</td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 group-hover:text-teal-600 group-hover:bg-teal-50 transition">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 6. MODAL CHI TIẾT MINH CHỨNG
+        // =========================================================================
+        function openEvidenceModal(code, bookKey) {
+            const record = allRecords.find(r => r.code === code && r.bookKey === bookKey);
+            if (!record) return;
+
+            document.getElementById('modal-code').textContent = record.code;
+            document.getElementById('modal-book').textContent = `SGK ${record.bookName}`;
+            document.getElementById('modal-strand').textContent = `${record.strand} • ${record.topic}`;
+            document.getElementById('modal-yccd').textContent = record.yccd;
+            document.getElementById('modal-lesson').textContent = record.lesson;
+            document.getElementById('modal-page').textContent = `Vị trí: ${record.page}`;
+            document.getElementById('modal-level-badge').innerHTML = getLevelBadgeHTML(record.level);
+            document.getElementById('modal-audit-status').textContent = "Trạng thái: Đã đối chiếu trực tiếp trên SGK điện tử chính thức";
+            document.getElementById('modal-evidence').textContent = record.evidence;
+            document.getElementById('modal-note').textContent = record.note;
+
+            document.getElementById('evidence-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('evidence-modal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 7. BẢNG MA TRẬN ĐỐI CHIẾU SONG SONG (TAB 2) & XUẤT CSV
+        // =========================================================================
+        function renderFullMatrix() {
+            const keyword = document.getElementById('matrix-search').value.toLowerCase().trim();
+            const filterVal = document.getElementById('matrix-diff-filter').value;
+
+            const filtered = curriculumData.filter(item => {
+                const matchText = !keyword ||
+                    item.code.toLowerCase().includes(keyword) ||
+                    item.yccd.toLowerCase().includes(keyword) ||
+                    item.kntt.lesson.toLowerCase().includes(keyword) ||
+                    item.cd.lesson.toLowerCase().includes(keyword) ||
+                    item.kntt.page.toLowerCase().includes(keyword) ||
+                    item.cd.page.toLowerCase().includes(keyword);
+
+                let matchFilter = true;
+                if (filterVal === 'DIFF') {
+                    matchFilter = (item.kntt.level !== 'Đầy đủ') || (item.cd.level !== 'Đầy đủ');
+                } else if (filterVal !== 'ALL') {
+                    matchFilter = item.strand === filterVal;
+                }
+
+                return matchText && matchFilter;
+            });
+
+            const tbody = document.getElementById('matrix-tbody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-500">Không tìm thấy YCCĐ nào phù hợp.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-slate-50/70 transition align-top">
+                    <td class="py-4 px-4">
+                        <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-1 rounded">${item.code}</span>
+                        <div class="text-[11px] text-slate-500 mt-1.5 leading-snug">${item.strand}</div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="text-xs font-semibold text-teal-700 mb-1">${item.topic}</div>
+                        <p class="text-slate-800 font-medium text-xs sm:text-sm leading-relaxed">${item.yccd}</p>
+                    </td>
+                    <td class="py-4 px-4 border-l border-slate-200 bg-indigo-50/20">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-mono text-xs font-semibold text-indigo-700">${item.kntt.page}</span>
+                            ${getLevelBadgeHTML(item.kntt.level)}
+                        </div>
+                        <div class="text-xs font-bold text-slate-800 mb-1">${item.kntt.lesson}</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${item.kntt.evidence}</p>
+                    </td>
+                    <td class="py-4 px-4 border-l border-slate-200 bg-teal-50/20">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-mono text-xs font-semibold text-teal-700">${item.cd.page}</span>
+                            ${getLevelBadgeHTML(item.cd.level)}
+                        </div>
+                        <div class="text-xs font-bold text-slate-800 mb-1">${item.cd.lesson}</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${item.cd.evidence}</p>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function exportMatrixToCSV() {
+            const headers = [
+                "Ma_Mon", "Ma_Lop", "Ma_YCCD", "Mach_Noi_Dung", "Chu_De_Nho", "Noi_Dung_YCCD",
+                "KNTT_Bai_Hoc", "KNTT_Trang", "KNTT_Hoat_Dong_Minh_Chung", "KNTT_Muc_Do",
+                "CD_Bai_Hoc", "CD_Trang", "CD_Hoat_Dong_Minh_Chung", "CD_Muc_Do", "Ghi_Chu_Kiem_Chung"
+            ];
+
+            const rows = curriculumData.map(item => [
+                "TOAN", "LOP3", item.code, item.strand, item.topic, item.yccd,
+                item.kntt.lesson, item.kntt.page, item.kntt.evidence, item.kntt.level,
+                item.cd.lesson, item.cd.page, item.cd.evidence, item.cd.level,
+                `KNTT: ${item.kntt.note} | CD: ${item.cd.note}`
+            ]);
+
+            let csvContent = "\uFEFF" + headers.join(",") + "\n";
+            rows.forEach(row => {
+                const escaped = row.map(cell => `"${String(cell).replace(/"/g, '""')}"`);
+                csvContent += escaped.join(",") + "\n";
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "MaTran_DoiChieu_Toan3_De06.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // =========================================================================
+        // 8. NHẬT KÝ MINH BẠCH AI (TAB 3)
+        // =========================================================================
+        function renderAILogs() {
+            const filterVal = document.getElementById('ai-log-filter').value;
+            const filtered = aiLogsData.filter(log => filterVal === 'ALL' || log.category === filterVal);
+
+            const tbody = document.getElementById('ai-logs-tbody');
+            tbody.innerHTML = filtered.map(log => {
+                let badge = '';
+                if (log.category === 'Chính xác') {
+                    badge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✓ Chính xác</span>`;
+                } else if (log.category === 'Đánh giá quá mức') {
+                    badge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">! Đánh giá quá mức</span>`;
+                } else {
+                    badge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">✕ Sai vị trí trang</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 transition align-top">
+                        <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-700">${log.id}</td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-indigo-700">${log.tool}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-700 leading-relaxed">${log.prompt}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-600 bg-slate-50/70 leading-relaxed">${log.aiOutput}</td>
+                        <td class="py-3.5 px-4 text-xs text-slate-800 font-medium leading-relaxed">${log.verification}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">${badge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 9. KHỞI TẠO ỨNG DỤNG
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            applyDashboardFilters();
+            renderFullMatrix();
+            renderAILogs();
+        });
+    </script>
+</body>
+</html>
